@@ -89,7 +89,7 @@
     if (!waBtn) return;
 
     // ⚠️ CAMBIA ESTE NÚMERO POR EL REAL
-    const PHONE = "59178331146";
+    const PHONE = "59160799211";
 
     const message = encodeURIComponent(
       "¡Hola Jonathan y Sarai! 💚\n\n" +
