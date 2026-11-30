@@ -2021,3 +2021,390 @@ button {
   background: var(--sage-dark);
   color: var(--white);
 }
+
+/* ============================================
+   ITINERARIO — línea del tiempo botánica
+   ============================================ */
+.itinerary {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 6.5rem) 20px;
+  background:
+    radial-gradient(rgba(var(--sage-dark-rgb), 0.035) 0.65px, transparent 0.8px),
+    radial-gradient(ellipse at 8% 12%, rgba(var(--gold-rgb), 0.09), transparent 30%),
+    radial-gradient(ellipse at 92% 82%, rgba(var(--sage-rgb), 0.16), transparent 34%),
+    linear-gradient(180deg, var(--beige-light), #f3f0e7 54%, #f8f5ed);
+  background-size: 9px 9px, auto, auto, auto;
+}
+
+.itinerary::before,
+.itinerary::after {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(var(--gold-rgb), 0.22);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.itinerary::before {
+  top: -132px;
+  left: -112px;
+  box-shadow: 0 0 0 12px rgba(var(--gold-rgb), 0.035), 0 0 0 24px rgba(var(--gold-rgb), 0.025);
+}
+
+.itinerary::after {
+  right: -132px;
+  bottom: -138px;
+  box-shadow: 0 0 0 12px rgba(var(--sage-rgb), 0.045), 0 0 0 24px rgba(var(--sage-rgb), 0.03);
+}
+
+.itinerary .container {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+}
+
+.itinerary .section-eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--gold-dark);
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+}
+
+.itinerary .section-title {
+  margin-bottom: 0.7rem;
+  color: var(--sage-darker);
+  font-family: var(--font-cursive);
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.itinerary .divider {
+  margin: 1.4rem auto 2.6rem;
+  color: var(--gold-dark);
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.5rem 0;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(var(--gold-rgb), 0.72) 8%, rgba(var(--gold-rgb), 0.72) 92%, transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) 52px minmax(0, 1fr) 68px;
+  align-items: center;
+  min-height: 122px;
+  margin-bottom: 0.55rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: none;
+  animation: itineraryReveal 0.7s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.timeline-item.visible .timeline-icon {
+  animation: itineraryIconReveal 0.65s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+@keyframes itineraryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes itineraryIconReveal {
+  from {
+    opacity: 0.35;
+    transform: scale(0.88) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.timeline-content {
+  width: auto;
+  min-width: 0;
+  padding: 0 1.25rem;
+}
+
+.timeline-content h3 {
+  margin: 0.08rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.16;
+}
+
+.timeline-time {
+  color: var(--gold-dark);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.timeline-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid rgba(var(--gold-rgb), 0.58);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(var(--sage-rgb), 0.12));
+  color: var(--sage-dark);
+  box-shadow: 0 5px 16px rgba(var(--sage-dark-rgb), 0.09), inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-icon::before {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(var(--gold-rgb), 0.22);
+  border-radius: inherit;
+  content: "";
+  transition: inset 0.35s ease, border-color 0.35s ease;
+}
+
+.timeline-icon svg {
+  width: 38px;
+  height: 38px;
+  overflow: visible;
+}
+
+.timeline-item:hover .timeline-icon {
+  transform: translateY(-2px);
+  border-color: var(--gold-dark);
+  box-shadow: 0 9px 22px rgba(var(--sage-dark-rgb), 0.14), inset 0 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+.timeline-item:hover .timeline-icon::before {
+  inset: -7px;
+  border-color: rgba(var(--gold-rgb), 0.42);
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-column: 3;
+  grid-row: 1;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid rgba(var(--gold-rgb), 0.55);
+  border-radius: 50%;
+  background: var(--beige-light);
+  color: var(--gold-dark);
+  box-shadow: 0 0 0 5px rgba(250, 247, 240, 0.82);
+}
+
+.timeline-node svg {
+  width: 13px;
+  height: 13px;
+}
+
+.timeline-item:nth-child(odd) .timeline-icon {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: left;
+}
+
+@media (max-width: 680px) {
+  .itinerary {
+    padding: 4.4rem 18px;
+  }
+
+  .itinerary .divider {
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    max-width: 520px;
+    padding: 0;
+  }
+
+  .timeline::before {
+    top: 1rem;
+    bottom: 1rem;
+    left: 50%;
+  }
+
+  .timeline-item {
+    grid-template-columns: 40px minmax(0, 1fr) 24px minmax(0, 1fr) 40px;
+    min-height: 94px;
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 38px;
+    height: 38px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0.25rem 0 0;
+    text-align: right;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content {
+    grid-column: 4;
+    grid-row: 1;
+    padding: 0 0 0 0.25rem;
+    text-align: left;
+  }
+
+  .timeline-item:nth-child(even) .timeline-icon {
+    grid-column: 5;
+    grid-row: 1;
+    width: 38px;
+    height: 38px;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.2rem;
+    line-height: 1.06;
+  }
+
+  .timeline-time {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .timeline-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .timeline-node {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    width: 16px;
+    height: 16px;
+    place-items: center;
+    justify-self: center;
+    border: 1px solid var(--beige-light);
+    background: var(--gold-dark);
+    color: var(--white);
+    box-shadow: 0 0 0 3px rgba(250, 247, 240, 0.88);
+    transform: none;
+  }
+
+  .timeline-node svg {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .itinerary {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .itinerary .section-eyebrow {
+    letter-spacing: 0.24em;
+  }
+
+  .timeline-item {
+    grid-template-columns: 36px minmax(0, 1fr) 20px minmax(0, 1fr) 36px;
+    min-height: 90px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-icon,
+  .timeline-item:nth-child(even) .timeline-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content {
+    padding-right: 0.2rem;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content {
+    padding-left: 0.2rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.08rem;
+  }
+
+  .timeline-time {
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+
+  .timeline-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .timeline-icon,
+  .timeline-icon::before {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
